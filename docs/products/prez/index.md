@@ -53,7 +53,7 @@ You can run Prez, PrezUI and required databases on your computer either "directl
 
 To see something like [the Demo prez instance](#demo) running, you will need to run:
 
-1. **an RDF database** - we recommend [Fuseki](../3rdparty/fuseki.md) but you can use others that support SPARQL
+1. **an RDF database** - we recommend [Fuseki](../3rdparty/fuseki/index.md) but you can use others that support SPARQL
 2. **Prez**
 3. **PrezUI**
 
