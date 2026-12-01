@@ -20,6 +20,7 @@ nav = [
                     { "App Service Deployment" = "products/prez/deploying/azure/appservice.md" },
                 ] },
             ] },
+            { "Upgrading" = "products/prez/upgrading.md" },
             { "Developers" = "products/prez/developers.md" },
         ] },
         { "Olis" = "products/olis.md" },
@@ -40,7 +41,10 @@ nav = [
             { "VocExcel" = "products/tools/vocexcel.md" },
         ] },
         { "3rd Party" = [
-            { "Fuseki" = "products/3rdparty/fuseki.md" },
+            { "Fuseki" = [
+                "products/3rdparty/fuseki/index.md",
+                { "Upgrading" = "products/3rdparty/fuseki/upgrading.md" },
+            ] },
             { "RDFLib" = "products/3rdparty/rdflib.md" },
         ] },
     ] },
