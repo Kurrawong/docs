@@ -69,7 +69,7 @@ Both containers run as web apps on one App Service Plan (Basic B1 is enough for 
 
 ## Prez UI
 
-Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible Prez UI versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions).
+Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions), and theme upgrades in [Upgrading: Upgrade steps (UI)](../upgrading.md#upgrade-steps-ui).
 
 ## Upgrading
 
