@@ -7,7 +7,7 @@ Fuseki is upgraded by changing the Fuseki image tag. This page lists the availab
 - **Fuseki** is published as `ghcr.io/kurrawong/fuseki:<jena version>-<build>`, built from [fuseki-container-image](https://github.com/Kurrawong/fuseki-container-image).
 - **Jena and its libraries** (including Jetty and Shiro) come from the Jena release named in the tag.
 
-## Tested Compatible Versions
+### Tested Compatible Versions
 
 | Version | Image | Compatible With |
 | --- | --- | --- | 
@@ -15,7 +15,7 @@ Fuseki is upgraded by changing the Fuseki image tag. This page lists the availab
 | 6.2.0-0 | `ghcr.io/kurrawong/fuseki:6.2.0-0` | Not tested separately; same Jena build as 6.2.0-1 |
 | 5.6.0-1 | `ghcr.io/kurrawong/fuseki:5.6.0-1` | Prez 4.9.3, 4.14.2, 4.25.2 |
 
-## Security fixes
+### Security fixes
 
 | Version | Package | Issue | Fixed version |
 | --- | --- | --- | --- |
