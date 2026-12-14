@@ -4,9 +4,9 @@ This page lists the available versions, the security fixes in each, and what cha
 
 The Prez API and Prez UI are upgraded separately. The API steps depend on how it is deployed; the UI steps are the same either way.
 
-1. Read the [things to check](#things-to-check-when-upgrading) for every version between the current one and the target.
-2. Upgrade the Prez UI first if an entry requires it (see [Upgrade steps (UI)](#upgrade-steps-ui)).
-3. Upgrade the Prez API for your deployment method (see [Upgrade steps (API)](#upgrade-steps-api)).
+1. Read the things to check for the [API](#things-to-check-api) and [UI](#things-to-check-ui) for every version between the current one and the target.
+2. Upgrade the Prez UI first if an entry requires it (see [Prez UI upgrade steps](#upgrade-steps)).
+3. Upgrade the Prez API for your deployment method (see [Prez API](#prez-api)).
 4. Restart Prez after any data or config load, because Prez reads endpoints, profiles and prefixes at startup.
 
 ## Images and Versioning
@@ -23,22 +23,24 @@ The Prez API and Prez UI are upgraded separately. The API steps depend on how it
 | 4.14.2 | `ghcr.io/rdflib/prez:4.14.2` | Prez UI 4.1.3, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
 | 4.9.3 | `ghcr.io/rdflib/prez:4.9.3` | Prez UI 4.1.3; Fuseki 5.6.0-1 |
 
+## Prez API
+
 ### Security fixes
+
+Security fixes included in each Prez API image release.
 
 | Version | Package | Issue | Fixed version |
 | --- | --- | --- | --- |
 | 4.25.2 | certifi | [eMudhra emSign CA certificate incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576) | 2026.10.19 |
 | 4.25.2 | pip | [eMudhra emSign CA certificate incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576) | 26.2.2 |
 
-## Upgrade steps (API)
-
-### Container image
+### Upgrade steps (Container image)
 
 For [container image](deploying/container-image.md) deployments, on any host.
 
 Change the Prez API image tag to the target version, then redeploy. Package versions inside the image are fixed by that release.
 
-### Azure Functions
+### Upgrade steps (Azure Functions)
 
 For [Azure Functions](deploying/azure-functions.md) deployments. The steps depend on where the Prez code comes from.
 
@@ -60,7 +62,24 @@ constraint-dependencies = ["<package>>=<fixed-version>"]
 
 The examples use uv, but any tool with a lockfile works.
 
-## Upgrade steps (UI)
+### Things to check when upgrading { #things-to-check-api }
+
+Not a full list of changes: only what may need action or will look different after upgrading, newest first. Each entry applies when upgrading to that version from an earlier one. Full release notes are on [GitHub](https://github.com/RDFLib/prez/releases).
+
+**4.25**
+
+- **Requires Prez UI 4.1.4 or later.** Responses now label datatypes (`xsd:string prez:label "string"`), and item pages crash in themes on 4.1.3 or older. See [Prez UI upgrade steps](#upgrade-steps).
+- **Lists and concept hierarchies are no longer alphabetical.** Since 4.15.0, responses are written with pyoxigraph, which doesn't keep the sorted order.
+- **`POST /cql`** requires a `{"filter": …}` body and `Content-Type: application/json`. This only affects clients that call the API directly; the Prez UI doesn't use it.
+
+**4.14 (From 4.9.3)**
+
+- **Built-in vann prefixes were removed,** so generated CURIEs in URLs can change.
+- **Prez's own dropdown JSON-LD and CSV output was removed.** This only affects sites that used these downloads; the theme has to produce them instead.
+
+## Prez UI
+
+### Upgrade steps
 
 Custom themes are built on the Prez UI packages (`prez-ui`, `prez-lib`, `prez-components`), whichever way the API is deployed. Deploying Prez UI isn't covered in these docs yet (see [Prez UI](ui.md)).
 
@@ -68,7 +87,7 @@ Custom themes are built on the Prez UI packages (`prez-ui`, `prez-lib`, `prez-co
 
 **Version ranges**
 
-- Keep the three Prez UI packages on the same `~` range (e.g. `"~4.1.4"`), which allows patch releases only. A `^` range allows 4.3.x, which uses Nuxt 4, Tailwind 4 and reka-ui, and breaks themes built for 4.1.x.
+- Keep the three Prez UI packages on the same `~` range (e.g. `"~4.1.4"`), which allows patch releases only. A `^` range allows 4.2 and later, which use Nuxt 4, Tailwind 4 and reka-ui, and break themes built for 4.1.x (see [Things to check](#things-to-check-ui)).
 - On Prez UI 4.1.x (Nuxt 3), replace `"vue": "latest"` and `"vue-router": "latest"` (from the `create-prez-app` template) with version ranges, and add pnpm overrides `"vue": "$vue"` and `"vue-router": "$vue-router"`. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.
 
 **Steps**
@@ -78,17 +97,15 @@ Custom themes are built on the Prez UI packages (`prez-ui`, `prez-lib`, `prez-co
 3. If a flagged package still isn't fixed, add an override, e.g. `"pnpm": { "overrides": { "<package>": ">=<fixed-version>" } }`, and run `pnpm update` again. `pnpm audit --fix` adds these overrides for you.
 4. Test, then commit `package.json` and `pnpm-lock.yaml`.
 
-## Things to check when upgrading
+### Things to check when upgrading { #things-to-check-ui }
 
-Not a full list of changes: only what may need action or will look different after upgrading, newest first. Each entry applies when upgrading to that version from an earlier one. Full release notes are on [GitHub](https://github.com/RDFLib/prez/releases).
+Not a full list of changes: only what may need action or will look different after upgrading, newest first. Full release notes are on [GitHub](https://github.com/RDFLib/prez-ui/releases).
 
-**4.25**
+**4.2 and 4.3 (From 4.1.x)**
 
-- **Requires Prez UI 4.1.4 or later.** Responses now label datatypes (`xsd:string prez:label "string"`), and item pages crash in themes on 4.1.3 or older.
-- **Lists and concept hierarchies are no longer alphabetical.** Since 4.15.0, responses are written with pyoxigraph, which doesn't keep the sorted order.
-- **`POST /cql`** requires a `{"filter": …}` body and `Content-Type: application/json`. This only affects clients that call the API directly; the Prez UI doesn't use it.
+- **Custom themes need porting to Nuxt 4, Tailwind 4 and shadcn-vue 2** (from 4.2.0). Follow Prez UI's [upgrade guide](https://github.com/RDFLib/prez-ui/blob/v4.3.3/docs/upgrade.md), which applies to all 4.1.x versions.
+- **4.3.3 requires Vue Router 5 and no longer uses `@nuxtjs/color-mode` or `@triply/yasgui`.** The upgrade guide doesn't cover this. Remove from the theme:
+    - `nuxt.config.ts`: `"@nuxtjs/color-mode"` in `modules`, and the `@triply/yasgui` entry in `vite.optimizeDeps`.
+    - `package.json`: the `@nuxtjs/color-mode` and `@triply/yasgui` dependencies, any overrides for them, and any `vue-router` 4 pin or override.
 
-**4.14 (From 4.9.3)**
-
-- **Built-in vann prefixes were removed,** so generated CURIEs in URLs can change.
-- **Prez's own dropdown JSON-LD and CSV output was removed.** This only affects sites that used these downloads; the theme has to produce them instead.
+    Prez UI includes `@zazuko/yasgui` itself, so the theme doesn't need to add it.

@@ -2,7 +2,7 @@
 
 Prez is published as a container image, `ghcr.io/rdflib/prez:<version>`, which runs on any container host. Package versions are fixed by the Prez release, and you upgrade by changing the image tag.
 
-To run Prez as an Azure Function App instead, see [Azure Functions](azure-functions.md). For upgrading, see [Upgrading: Container image](../upgrading.md#container-image).
+To run Prez as an Azure Function App instead, see [Azure Functions](azure-functions.md). For upgrading, see [Upgrading: Container image](../upgrading.md#upgrade-steps-container-image).
 
 ## Components
 
@@ -27,8 +27,8 @@ Prez is not a knowledge graph itself, so it reads data from a SPARQL endpoint se
 
 The startup command runs the Fuseki server jar with an in-memory dataset called `/demods`. Open Fuseki in a browser to reach its admin interface.
 
-> [!IMPORTANT]
-> The default username and password for this Fuseki container is admin:admin
+!!! warning
+    The default username and password for this Fuseki container is admin:admin
 
 ### 2. Run Prez
 
@@ -69,8 +69,8 @@ Both containers run as web apps on one App Service Plan (Basic B1 is enough for 
 
 ## Prez UI
 
-Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions), and theme upgrades in [Upgrading: Upgrade steps (UI)](../upgrading.md#upgrade-steps-ui).
+Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions), and theme upgrades in [Upgrading: Prez UI](../upgrading.md#upgrade-steps).
 
 ## Upgrading
 
-Change the Prez image tag to the target version, then restart. See [Upgrading: Container image](../upgrading.md#container-image), and [Upgrading Fuseki](../../3rdparty/fuseki/upgrading.md) for the Fuseki image.
+Change the Prez image tag to the target version, then restart. See [Upgrading: Container image](../upgrading.md#upgrade-steps-container-image), and [Upgrading Fuseki](../../3rdparty/fuseki/upgrading.md) for the Fuseki image.

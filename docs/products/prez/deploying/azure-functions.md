@@ -2,7 +2,7 @@
 
 Prez can run as an Azure Function App, using the files in the Prez repository's [`azure/`](https://github.com/RDFLib/prez/tree/main/azure) directory to wrap the Prez API as a function.
 
-To run the published container image instead, see [Container image](container-image.md). For upgrading, see [Upgrading: Azure Functions](../upgrading.md#azure-functions).
+To run the published container image instead, see [Container image](container-image.md). For upgrading, see [Upgrading: Azure Functions](../upgrading.md#upgrade-steps-azure-functions).
 
 ## Components
 
@@ -47,8 +47,8 @@ This copies the `azure/` files, the `prez/` source and the lockfile into `./buil
 
 ## Prez UI
 
-Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions), and theme upgrades in [Upgrading: Upgrade steps (UI)](../upgrading.md#upgrade-steps-ui).
+Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see [Prez UI](../ui.md). Compatible versions are listed in [Upgrading](../upgrading.md#tested-compatible-versions), and theme upgrades in [Upgrading: Prez UI](../upgrading.md#upgrade-steps).
 
 ## Upgrading
 
-Check out or pin the new Prez release, relock if using your own project, rebuild any bundled store, then republish. See [Upgrading: Azure Functions](../upgrading.md#azure-functions).
+Check out or pin the new Prez release, relock if using your own project, rebuild any bundled store, then republish. See [Upgrading: Azure Functions](../upgrading.md#upgrade-steps-azure-functions).
