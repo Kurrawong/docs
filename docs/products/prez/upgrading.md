@@ -19,7 +19,7 @@ The Prez API and Prez UI are upgraded separately. The API steps depend on how it
 
 | Version | Image | Compatible with | 
 | --- | --- | --- |
-| 4.25.2 | `ghcr.io/rdflib/prez:4.25.2` | Prez UI 4.1.4, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
+| 4.25.3 | `ghcr.io/rdflib/prez:4.25.3` | Prez UI 4.1.4, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
 | 4.14.2 | `ghcr.io/rdflib/prez:4.14.2` | Prez UI 4.1.3, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
 | 4.9.3 | `ghcr.io/rdflib/prez:4.9.3` | Prez UI 4.1.3; Fuseki 5.6.0-1 |
 
@@ -65,6 +65,10 @@ The examples use uv, but any tool with a lockfile works.
 ### Things to check when upgrading { #things-to-check-api }
 
 Not a full list of changes: only what may need action or will look different after upgrading, newest first. Each entry applies when upgrading to that version from an earlier one. Full release notes are on [GitHub](https://github.com/RDFLib/prez/releases).
+
+**4.26**
+
+- **`/sparql` refuses `SERVICE` clauses by default.** Queries with a `SERVICE` clause, or that Prez can't parse (including SPARQL 1.2), get a 400. This only affects `ENABLE_SPARQL_ENDPOINT=true`. To allow `SERVICE` clauses, set `SPARQL_ALLOW_SERVICE_CLAUSE=true`.
 
 **4.25**
 
