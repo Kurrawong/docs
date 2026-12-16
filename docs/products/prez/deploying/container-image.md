@@ -34,7 +34,7 @@ The startup command runs the Fuseki server jar with an in-memory dataset called 
 
 | Setting | Value |
 | --- | --- |
-| Image | `ghcr.io/rdflib/prez:<version>`, e.g. `ghcr.io/rdflib/prez:4.25.2` |
+| Image | `ghcr.io/rdflib/prez:<version>`, e.g. `ghcr.io/rdflib/prez:4.25.3` |
 | `SPARQL_ENDPOINT` | `<fuseki-url>/demods` |
 | Port | `8000` |
 

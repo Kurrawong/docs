@@ -87,19 +87,19 @@ Not a full list of changes: only what may need action or will look different aft
 
 Custom themes are built on the Prez UI packages (`prez-ui`, `prez-lib`, `prez-components`), whichever way the API is deployed. Deploying Prez UI isn't covered in these docs yet (see [Prez UI](ui.md)).
 
-`package.json` ranges set which versions are allowed, `pnpm.overrides` set minimum versions for packages your dependencies pull in, and `pnpm-lock.yaml` records the exact versions installed.
+`package.json` ranges set which versions are allowed, `overrides` in `pnpm-workspace.yaml` set minimum versions for packages your dependencies pull in, and `pnpm-lock.yaml` records the exact versions installed. These steps are for pnpm 11 and later, which ignore the `pnpm` field in `package.json`, so move any `pnpm.overrides` from there to `pnpm-workspace.yaml`. On pnpm 10 and earlier, keep overrides under `pnpm.overrides` in `package.json` instead.
 
 **Version ranges**
 
 - Keep the three Prez UI packages on the same `~` range (e.g. `"~4.1.4"`), which allows patch releases only. A `^` range allows 4.2 and later, which use Nuxt 4, Tailwind 4 and reka-ui, and break themes built for 4.1.x (see [Things to check](#things-to-check-ui)).
-- On Prez UI 4.1.x (Nuxt 3), replace `"vue": "latest"` and `"vue-router": "latest"` (from the `create-prez-app` template) with version ranges, and add pnpm overrides `"vue": "$vue"` and `"vue-router": "$vue-router"`. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.
+- On Prez UI 4.1.x (Nuxt 3), replace `"vue": "latest"` and `"vue-router": "latest"` (from the `create-prez-app` template) with version ranges, and add the overrides `vue: $vue` and `vue-router: $vue-router`. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.
 
 **Steps**
 
 1. Set the Prez UI version ranges in `package.json` to the target version.
 2. Run `pnpm update` to move everything to the newest versions within those ranges. `pnpm install` alone keeps the existing lockfile, and `pnpm update --latest` ignores the ranges, so avoid both for upgrades.
-3. If a flagged package still isn't fixed, add an override, e.g. `"pnpm": { "overrides": { "<package>": ">=<fixed-version>" } }`, and run `pnpm update` again. `pnpm audit --fix` adds these overrides for you.
-4. Test, then commit `package.json` and `pnpm-lock.yaml`.
+3. If a flagged package still isn't fixed, add an override to `pnpm-workspace.yaml`, e.g. `overrides: { "<package>": ">=<fixed-version>" }`, and run `pnpm update` again. `pnpm audit --fix` adds these overrides for you.
+4. Test, then commit `package.json`, `pnpm-workspace.yaml` and `pnpm-lock.yaml`.
 
 ### Things to check when upgrading { #things-to-check-ui }
 
