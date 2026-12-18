@@ -15,10 +15,8 @@ nav = [
             { "UI" = "products/prez/ui.md" },
             { "Data Preparation" = "products/prez/data-preparation.md" },
             { "Deploying" = [
-                { "AWS" = "products/prez/deploying/aws.md" },
-                { "Azure" = [
-                    { "App Service Deployment" = "products/prez/deploying/azure/appservice.md" },
-                ] },
+                { "Container Image" = "products/prez/deploying/container-image.md" },
+                { "Azure Functions" = "products/prez/deploying/azure-functions.md" },
             ] },
             { "Upgrading" = "products/prez/upgrading.md" },
             { "Developers" = "products/prez/developers.md" },

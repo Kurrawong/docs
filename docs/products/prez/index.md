@@ -112,6 +112,8 @@ These can be set in a '.env' file which will get read in via python-dotenv. Alte
 - **`sparql_endpoint`**: Read-only SPARQL endpoint for Prez.
 - **`sparql_username`**: A username for the Prez SPARQL endpoint, if required by the RDF DB. Default is `None`.
 - **`sparql_password`**: A password for the Prez SPARQL endpoint, if required by the RDF DB. Default is `None`.
+- **`enable_sparql_endpoint`**: Whether Prez serves `/sparql`, which passes queries to the SPARQL endpoint. Default is `False`.
+- **`sparql_allow_service_clause`**: Whether `/sparql` passes queries with a `SERVICE` clause to the SPARQL endpoint. When `False`, Prez refuses them with 400. Queries that cannot be parsed also get 400. Default is `False`.
 
 #### Network Configuration
 
