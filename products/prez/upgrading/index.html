@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../deploying/azure/appservice/">
+        <link rel="prev" href="../deploying/azure-functions/">
       
       
         <link rel="next" href="../developers/">
@@ -460,14 +460,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deploying/aws/" class="md-nav__link">
+      <a href="../deploying/container-image/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  AWS
+  Container Image
 
     
   </span>
@@ -479,55 +479,6 @@
   
 
               
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_1_4_2" id="__nav_2_1_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Azure
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-  Azure
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -536,14 +487,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deploying/azure/appservice/" class="md-nav__link">
+      <a href="../deploying/azure-functions/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  App Service Deployment
+  Azure Functions
 
     
   </span>
@@ -551,14 +502,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -646,9 +589,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="Images and Versioning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#tested-compatible-versions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -658,8 +602,25 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#prez-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez API
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prez API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#security-fixes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -669,8 +630,58 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-steps-container-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade steps (Container image)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-steps-azure-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade steps (Azure Functions)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#things-to-check-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Things to check when upgrading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#prez-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez UI
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prez UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#upgrade-steps" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -680,9 +691,9 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#things-to-check-when-upgrading" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#things-to-check-ui" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Things to check when upgrading
@@ -691,15 +702,9 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#custom-themes" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Custom themes
-      </span>
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1770,9 +1775,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="Images and Versioning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#tested-compatible-versions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1782,8 +1788,25 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#prez-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez API
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prez API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#security-fixes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1793,8 +1816,58 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-steps-container-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade steps (Container image)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-steps-azure-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade steps (Azure Functions)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#things-to-check-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Things to check when upgrading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#prez-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez UI
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prez UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#upgrade-steps" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1804,9 +1877,9 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#things-to-check-when-upgrading" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#things-to-check-ui" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Things to check when upgrading
@@ -1815,15 +1888,9 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#custom-themes" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Custom themes
-      </span>
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1843,14 +1910,21 @@
                   
 
 <h1 id="upgrading-prez">Upgrading Prez</h1>
-<p>Prez is upgraded by changing the Prez API image tag. This page lists the available versions, the security fixes in each, and what changes when upgrading from an earlier version.</p>
+<p>This page lists the available versions, the security fixes in each, and what changes when upgrading from an earlier version.</p>
+<p>The Prez API and Prez UI are upgraded separately. The API steps depend on how it is deployed; the UI steps are the same either way.</p>
+<ol>
+<li>Read the things to check for the <a href="#things-to-check-api">API</a> and <a href="#things-to-check-ui">UI</a> for every version between the current one and the target.</li>
+<li>Upgrade the Prez UI first if an entry requires it (see <a href="#upgrade-steps">Prez UI upgrade steps</a>).</li>
+<li>Upgrade the Prez API for your deployment method (see <a href="#prez-api">Prez API</a>).</li>
+<li>Restart Prez after any data or config load, because Prez reads endpoints, profiles and prefixes at startup.</li>
+</ol>
 <h2 id="images-and-versioning">Images and Versioning</h2>
 <ul>
 <li><strong>The Prez API</strong> is published as <code>ghcr.io/rdflib/prez:&lt;version&gt;</code>, one image per release.</li>
 <li><strong>The Prez UI packages</strong> (<code>prez-ui</code>, <code>prez-lib</code>, <code>prez-components</code>) are published on npm and released together. Their version numbers are independent of the API's.</li>
 <li><strong>System and Python packages</strong> in the image are installed when it is built, so each release also picks up newer packages.</li>
 </ul>
-<h2 id="tested-compatible-versions">Tested Compatible Versions</h2>
+<h3 id="tested-compatible-versions">Tested Compatible Versions</h3>
 <table>
 <thead>
 <tr>
@@ -1861,8 +1935,13 @@
 </thead>
 <tbody>
 <tr>
-<td>4.25.2</td>
-<td><code>ghcr.io/rdflib/prez:4.25.2</code></td>
+<td>4.26.1</td>
+<td><code>ghcr.io/rdflib/prez:4.26.1</code></td>
+<td>Prez UI 4.3.5</td>
+</tr>
+<tr>
+<td>4.25.3</td>
+<td><code>ghcr.io/rdflib/prez:4.25.3</code></td>
 <td>Prez UI 4.1.4, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1</td>
 </tr>
 <tr>
@@ -1877,7 +1956,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="security-fixes">Security fixes</h2>
+<h2 id="prez-api">Prez API</h2>
+<h3 id="security-fixes">Security fixes</h3>
+<p>Security fixes included in each Prez API image release.</p>
 <table>
 <thead>
 <tr>
@@ -1888,6 +1969,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>4.26.1</td>
+<td>python-multipart</td>
+<td><a href="https://github.com/Kludex/python-multipart/security/advisories">Denial of service and parameter smuggling advisories</a></td>
+<td>0.0.31</td>
+</tr>
 <tr>
 <td>4.25.2</td>
 <td>certifi</td>
@@ -1902,18 +1989,33 @@
 </tr>
 </tbody>
 </table>
-<h2 id="upgrade-steps">Upgrade steps</h2>
+<h3 id="upgrade-steps-container-image">Upgrade steps (Container image)</h3>
+<p>For <a href="../deploying/container-image/">container image</a> deployments, on any host.</p>
+<p>Change the Prez API image tag to the target version, then redeploy. Package versions inside the image are fixed by that release.</p>
+<h3 id="upgrade-steps-azure-functions">Upgrade steps (Azure Functions)</h3>
+<p>For <a href="../deploying/azure-functions/">Azure Functions</a> deployments. The steps depend on where the Prez code comes from.</p>
+<p><strong>From the Prez repository:</strong> check out the target release tag and republish with <code>azure/publish_or_start.sh</code>. Package versions are fixed by that release's lockfile, as with the container image.</p>
+<p><strong>From your own project:</strong> your project's lockfile decides every package version, not the Prez release. Bumping Prez only changes the packages its new version requires, so relock with <code>--upgrade</code> to also pick up fixes in other dependencies.</p>
 <ol>
-<li>Read the <a href="#things-to-check-when-upgrading">things to check</a> for every version between the current one and the target.</li>
-<li>Update custom themes first if an entry requires it (see <a href="#custom-themes">Custom themes</a>).</li>
-<li>Change the Prez API image tag to the target version.</li>
-<li>Restart Prez after any data or config load, because Prez reads endpoints, profiles and prefixes at startup.</li>
+<li>In <code>pyproject.toml</code>, change the Prez <code>rev</code> to the target tag (e.g. <code>v4.26.1</code>).</li>
+<li>Run <code>uv lock --upgrade</code> to move every package to the newest version allowed by Prez's version ranges.</li>
+<li>If using a bundled pyoxigraph store, rebuild it.</li>
+<li>Test, then redeploy.</li>
 </ol>
-<h2 id="things-to-check-when-upgrading">Things to check when upgrading</h2>
+<p>If Dependabot or <code>uv audit</code> still flags a package, add a minimum version under <code>[tool.uv]</code> and relock:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[tool.uv]</span>
+<span class="n">constraint-dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;package&gt;&gt;=&lt;fixed-version&gt;"</span><span class="p">]</span>
+</code></pre></div>
+<p>The examples use uv, but any tool with a lockfile works.</p>
+<h3 id="things-to-check-api">Things to check when upgrading</h3>
 <p>Not a full list of changes: only what may need action or will look different after upgrading, newest first. Each entry applies when upgrading to that version from an earlier one. Full release notes are on <a href="https://github.com/RDFLib/prez/releases">GitHub</a>.</p>
+<p><strong>4.26</strong></p>
+<ul>
+<li><strong><code>/sparql</code> refuses <code>SERVICE</code> clauses by default.</strong> Queries with a <code>SERVICE</code> clause, or that Prez can't parse (including SPARQL 1.2), get a 400. This only affects <code>ENABLE_SPARQL_ENDPOINT=true</code>. To allow <code>SERVICE</code> clauses, set <code>SPARQL_ALLOW_SERVICE_CLAUSE=true</code>.</li>
+</ul>
 <p><strong>4.25</strong></p>
 <ul>
-<li><strong>Requires Prez UI 4.1.4 or later.</strong> Responses now label datatypes (<code>xsd:string prez:label "string"</code>), and item pages crash in themes on 4.1.3 or older.</li>
+<li><strong>Requires Prez UI 4.1.4 or later.</strong> Responses now label datatypes (<code>xsd:string prez:label "string"</code>), and item pages crash in themes on 4.1.3 or older. See <a href="#upgrade-steps">Prez UI upgrade steps</a>.</li>
 <li><strong>Lists and concept hierarchies are no longer alphabetical.</strong> Since 4.15.0, responses are written with pyoxigraph, which doesn't keep the sorted order.</li>
 <li><strong><code>POST /cql</code></strong> requires a <code>{"filter": …}</code> body and <code>Content-Type: application/json</code>. This only affects clients that call the API directly; the Prez UI doesn't use it.</li>
 </ul>
@@ -1922,11 +2024,36 @@
 <li><strong>Built-in vann prefixes were removed,</strong> so generated CURIEs in URLs can change.</li>
 <li><strong>Prez's own dropdown JSON-LD and CSV output was removed.</strong> This only affects sites that used these downloads; the theme has to produce them instead.</li>
 </ul>
-<h2 id="custom-themes">Custom themes</h2>
-<p>Themes are built on the Prez UI packages. When an upgrade requires a newer Prez UI:</p>
+<h2 id="prez-ui">Prez UI</h2>
+<h3 id="upgrade-steps">Upgrade steps</h3>
+<p>Custom themes are built on the Prez UI packages (<code>prez-ui</code>, <code>prez-lib</code>, <code>prez-components</code>), whichever way the API is deployed. Deploying Prez UI isn't covered in these docs yet (see <a href="../ui/">Prez UI</a>).</p>
+<p><code>package.json</code> ranges set which versions are allowed, <code>overrides</code> in <code>pnpm-workspace.yaml</code> set minimum versions for packages your dependencies pull in, and <code>pnpm-lock.yaml</code> records the exact versions installed. These steps are for pnpm 11 and later, which ignore the <code>pnpm</code> field in <code>package.json</code>, so move any <code>pnpm.overrides</code> from there to <code>pnpm-workspace.yaml</code>. On pnpm 10 and earlier, keep overrides under <code>pnpm.overrides</code> in <code>package.json</code> instead.</p>
+<p><strong>Version ranges</strong></p>
 <ul>
-<li>Keep <code>prez-ui</code>, <code>prez-lib</code> and <code>prez-components</code> on the same version, pinned exactly (for example <code>"4.1.4"</code>), so a later <code>pnpm update</code> can't move to an incompatible version.</li>
-<li>On Prez UI 4.1.x (Nuxt 3), replace <code>"vue": "latest"</code> and <code>"vue-router": "latest"</code> (from the <code>create-prez-app</code> template) with version ranges, and add pnpm overrides <code>"vue": "$vue"</code> and <code>"vue-router": "$vue-router"</code>. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.</li>
+<li>Keep the three Prez UI packages on the same <code>~</code> range (e.g. <code>"~4.1.4"</code>), which allows patch releases only. A <code>^</code> range allows 4.2 and later, which use Nuxt 4, Tailwind 4 and reka-ui, and break themes built for 4.1.x (see <a href="#things-to-check-ui">Things to check</a>).</li>
+<li>Replace <code>"vue": "latest"</code> and <code>"vue-router": "latest"</code> (from the <code>create-prez-app</code> template) with <code>^</code> ranges from your lockfile (e.g. <code>"^3.5.47"</code> and <code>"^5.7.1"</code>), so a regenerated lockfile can't pull in a new major version. On Prez UI 4.1.x (Nuxt 3), also add the overrides <code>vue: $vue</code> and <code>vue-router: $vue-router</code>. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.</li>
+</ul>
+<p><strong>Steps</strong></p>
+<ol>
+<li>Set the Prez UI version ranges in <code>package.json</code> to the target version.</li>
+<li>Run <code>pnpm update</code> to move everything to the newest versions within those ranges. <code>pnpm install</code> alone keeps the existing lockfile, and <code>pnpm update --latest</code> ignores the ranges, so avoid both for upgrades.</li>
+<li>If a flagged package still isn't fixed, add an override to <code>pnpm-workspace.yaml</code>, e.g. <code>overrides: { "&lt;package&gt;": "&gt;=&lt;fixed-version&gt;" }</code>, and run <code>pnpm update</code> again. <code>pnpm audit --fix</code> adds these overrides for you. On Prez UI 4.1.x, its overrides move Nuxt to version 4 and the build fails, so clearing the audit needs the upgrade to 4.2 or later.</li>
+<li>Test, then commit <code>package.json</code>, <code>pnpm-workspace.yaml</code> and <code>pnpm-lock.yaml</code>.</li>
+</ol>
+<h3 id="things-to-check-ui">Things to check when upgrading</h3>
+<p>Not a full list of changes: only what may need action or will look different after upgrading, newest first. Full release notes are on <a href="https://github.com/RDFLib/prez-ui/releases">GitHub</a>.</p>
+<p><strong>4.2 and 4.3 (From 4.1.x)</strong></p>
+<ul>
+<li><strong>Custom themes need porting to Nuxt 4, Tailwind 4 and shadcn-vue 2</strong> (from 4.2.0). Follow Prez UI's <a href="https://github.com/RDFLib/prez-ui/blob/main/docs/upgrade.md">upgrade guide</a>, which applies to all 4.1.x versions.</li>
+<li><strong>Builds need Node 22.22.3 or later (or 24.15 or later), and pnpm 11 or later.</strong> Update the Node and pnpm versions in CI to match, and allow esbuild's install script with <code>allowBuilds: { esbuild: true }</code> in <code>pnpm-workspace.yaml</code> (<code>pnpm approve-builds</code> adds it).</li>
+<li>
+<p><strong>4.3.3 requires Vue Router 5 and no longer uses <code>@nuxtjs/color-mode</code> or <code>@triply/yasgui</code>.</strong> The upgrade guide doesn't cover this. Remove from the theme:</p>
+<ul>
+<li><code>nuxt.config.ts</code>: <code>"@nuxtjs/color-mode"</code> in <code>modules</code>, and the <code>@triply/yasgui</code> entry in <code>vite.optimizeDeps</code>.</li>
+<li><code>package.json</code>: the <code>@nuxtjs/color-mode</code> and <code>@triply/yasgui</code> dependencies, any overrides for them, and any <code>vue-router</code> 4 pin or override.</li>
+</ul>
+<p>Prez UI includes <code>@zazuko/yasgui</code> itself, so the theme doesn't need to add it.</p>
+</li>
 </ul>
 
 

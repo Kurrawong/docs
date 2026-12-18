@@ -9,10 +9,10 @@
       
       
       
-        <link rel="prev" href="../../data-preparation/">
+        <link rel="prev" href="../container-image/">
       
       
-        <link rel="next" href="../azure/appservice/">
+        <link rel="next" href="../../upgrading/">
       
       
         
@@ -23,7 +23,7 @@
     
     
       
-        <title>AWS - </title>
+        <title>Azure Functions - </title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#deploying-prez-with-amazon-web-services" class="md-skip">
+        <a href="#deploying-prez-to-azure-functions" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              AWS
+              Azure Functions
             
           </span>
         </div>
@@ -459,6 +459,33 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Container Image
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -471,6 +498,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Azure Functions
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -478,7 +522,7 @@
   <span class="md-ellipsis">
     
   
-  AWS
+  Azure Functions
 
     
   </span>
@@ -487,89 +531,108 @@
 
       </a>
       
-    </li>
-  
+        
 
-              
-            
-              
-                
-  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
     
-    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
-        
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Components
+      </span>
+    </span>
+  </a>
+  
+</li>
       
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+        <li class="md-nav__item">
+  <a href="#data-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data source
+      </span>
+    </span>
+  </a>
+  
+</li>
       
+        <li class="md-nav__item">
+  <a href="#deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deployment
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deployment">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#from-the-prez-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the Prez repository
+      </span>
+    </span>
+  </a>
+  
+</li>
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_4_2" >
+          <li class="md-nav__item">
+  <a href="#from-your-own-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From your own project
+      </span>
+    </span>
+  </a>
+  
+</li>
         
-          
-          <label class="md-nav__link" for="__nav_2_1_4_2" id="__nav_2_1_4_2_label" tabindex="0">
-            
+      </ul>
+    </nav>
   
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prez-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez UI
+      </span>
+    </span>
+  </a>
   
-  <span class="md-ellipsis">
-    
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading
+      </span>
+    </span>
+  </a>
   
-  Azure
-
-    
-  </span>
+</li>
+      
+    </ul>
   
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-  Azure
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../azure/appservice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  App Service Deployment
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
+</nav>
       
     </li>
   
@@ -1637,6 +1700,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1648,6 +1716,97 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Components
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data source
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deployment
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-prez-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the Prez repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-your-own-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From your own project
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prez-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prez UI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1662,8 +1821,61 @@
                 
                   
 
-<h1 id="deploying-prez-with-amazon-web-services">Deploying Prez with Amazon Web Services</h1>
-<p><em>Page in development - check back soon</em></p>
+<h1 id="deploying-prez-to-azure-functions">Deploying Prez to Azure Functions</h1>
+<p>Prez can run as an Azure Function App, using the files in the Prez repository's <a href="https://github.com/RDFLib/prez/tree/main/azure"><code>azure/</code></a> directory to wrap the Prez API as a function.</p>
+<p>To run the published container image instead, see <a href="../container-image/">Container image</a>. For upgrading, see <a href="../../upgrading/#upgrade-steps-azure-functions">Upgrading: Azure Functions</a>.</p>
+<h2 id="components">Components</h2>
+<p>One Function App, deployed from a folder containing:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function_app.py</code>, <code>patched_asgi_function_wrapper.py</code>, <code>host.json</code></td>
+<td>From the Prez repository's <code>azure/</code> directory</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code></td>
+<td>Prez's dependencies, exported from a lockfile</td>
+</tr>
+<tr>
+<td>Prez</td>
+<td>Either the <code>prez/</code> source folder, or the <code>prez</code> package listed in <code>requirements.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Prez code can come from either:</p>
+<ul>
+<li><strong>The Prez repository itself.</strong> <code>azure/publish_or_start.sh</code> builds the folder from Prez's source and lockfile. Package versions are fixed by the Prez release, as with the container image.</li>
+<li><strong>Your own project</strong>, which depends on Prez pinned to a release tag, e.g. <code>prez = { git = "https://github.com/RDFLib/prez.git", rev = "v4.26.1" }</code>, with the <code>azure/</code> files copied in. Your project's lockfile decides every package version. The examples below use uv, but any tool with a lockfile works.</li>
+</ul>
+<h2 id="data-source">Data source</h2>
+<p>Prez reads data from either:</p>
+<ul>
+<li><strong>A remote SPARQL endpoint</strong>, such as Fuseki, set with <code>SPARQL_ENDPOINT</code>. This is the default.</li>
+<li><strong>A bundled pyoxigraph store</strong>: an Oxigraph data directory built at deploy time with the <code>oxigraph</code> CLI and packaged with the app. Set <code>SPARQL_REPO_TYPE=pyoxigraph_persistent</code> and <code>PYOXIGRAPH_DATA_DIR</code>. Function App storage is read-only, so <code>function_app.py</code> must be extended to copy the store to a writable path (e.g. <code>/tmp</code>) at startup.</li>
+</ul>
+<h2 id="deployment">Deployment</h2>
+<h3 id="from-the-prez-repository">From the Prez repository</h3>
+<p>From the root of the Prez repository, run:</p>
+<div class="highlight"><pre><span></span><code>./azure/publish_or_start.sh<span class="w"> </span>publish<span class="w"> </span>&lt;function-app-name&gt;
+</code></pre></div>
+<p>This copies the <code>azure/</code> files, the <code>prez/</code> source and the lockfile into <code>./build</code>, exports <code>requirements.txt</code>, and publishes with a remote build, so Azure installs the packages. Use <code>start</code> instead of <code>publish</code> to run locally.</p>
+<h3 id="from-your-own-project">From your own project</h3>
+<ol>
+<li>Export the locked dependencies: <code>uv export --output-file requirements.txt</code>.</li>
+<li>Either install them into the folder (<code>uv pip install --target .python_packages/lib/site-packages -r requirements.txt</code>), or let Azure install them with a remote build.</li>
+<li>If using a bundled store, build it, e.g. <code>oxigraph load --location pyoxigraph_data_dir --file data.ttl</code>.</li>
+<li>Publish the folder, e.g. with the <a href="https://github.com/Azure/functions-action"><code>Azure/functions-action</code></a> GitHub Action or <code>func azure functionapp publish &lt;app-name&gt;</code>.</li>
+</ol>
+<h2 id="prez-ui">Prez UI</h2>
+<p>Prez UI is deployed separately from the API, and its deployment isn't covered in these docs yet; see <a href="../../ui/">Prez UI</a>. Compatible versions are listed in <a href="../../upgrading/#tested-compatible-versions">Upgrading</a>, and theme upgrades in <a href="../../upgrading/#upgrade-steps">Upgrading: Prez UI</a>.</p>
+<h2 id="upgrading">Upgrading</h2>
+<p>Check out or pin the new Prez release, relock if using your own project, rebuild any bundled store, then republish. See <a href="../../upgrading/#upgrade-steps-azure-functions">Upgrading: Azure Functions</a>.</p>
 
 
 
