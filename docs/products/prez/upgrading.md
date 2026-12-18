@@ -19,6 +19,7 @@ The Prez API and Prez UI are upgraded separately. The API steps depend on how it
 
 | Version | Image | Compatible with | 
 | --- | --- | --- |
+| 4.26.1 | `ghcr.io/rdflib/prez:4.26.1` | Prez UI 4.3.5 |
 | 4.25.3 | `ghcr.io/rdflib/prez:4.25.3` | Prez UI 4.1.4, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
 | 4.14.2 | `ghcr.io/rdflib/prez:4.14.2` | Prez UI 4.1.3, 4.3.0; Fuseki 5.6.0-1, 6.2.0-1 |
 | 4.9.3 | `ghcr.io/rdflib/prez:4.9.3` | Prez UI 4.1.3; Fuseki 5.6.0-1 |
@@ -31,6 +32,7 @@ Security fixes included in each Prez API image release.
 
 | Version | Package | Issue | Fixed version |
 | --- | --- | --- | --- |
+| 4.26.1 | python-multipart | [Denial of service and parameter smuggling advisories](https://github.com/Kludex/python-multipart/security/advisories) | 0.0.31 |
 | 4.25.2 | certifi | [eMudhra emSign CA certificate incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576) | 2026.10.19 |
 | 4.25.2 | pip | [eMudhra emSign CA certificate incident](https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576) | 26.2.2 |
 
@@ -48,12 +50,12 @@ For [Azure Functions](deploying/azure-functions.md) deployments. The steps depen
 
 **From your own project:** your project's lockfile decides every package version, not the Prez release. Bumping Prez only changes the packages its new version requires, so relock with `--upgrade` to also pick up fixes in other dependencies.
 
-1. In `pyproject.toml`, change the Prez `rev` to the target tag (e.g. `v4.25.3`).
+1. In `pyproject.toml`, change the Prez `rev` to the target tag (e.g. `v4.26.1`).
 2. Run `uv lock --upgrade` to move every package to the newest version allowed by Prez's version ranges.
 3. If using a bundled pyoxigraph store, rebuild it.
 4. Test, then redeploy.
 
-If a flagged package still isn't fixed, add a minimum version under `[tool.uv]` and relock:
+If Dependabot or `uv audit` still flags a package, add a minimum version under `[tool.uv]` and relock:
 
 ```toml
 [tool.uv]
@@ -92,13 +94,13 @@ Custom themes are built on the Prez UI packages (`prez-ui`, `prez-lib`, `prez-co
 **Version ranges**
 
 - Keep the three Prez UI packages on the same `~` range (e.g. `"~4.1.4"`), which allows patch releases only. A `^` range allows 4.2 and later, which use Nuxt 4, Tailwind 4 and reka-ui, and break themes built for 4.1.x (see [Things to check](#things-to-check-ui)).
-- On Prez UI 4.1.x (Nuxt 3), replace `"vue": "latest"` and `"vue-router": "latest"` (from the `create-prez-app` template) with version ranges, and add the overrides `vue: $vue` and `vue-router: $vue-router`. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.
+- Replace `"vue": "latest"` and `"vue-router": "latest"` (from the `create-prez-app` template) with `^` ranges from your lockfile (e.g. `"^3.5.47"` and `"^5.7.1"`), so a regenerated lockfile can't pull in a new major version. On Prez UI 4.1.x (Nuxt 3), also add the overrides `vue: $vue` and `vue-router: $vue-router`. Otherwise regenerating the lockfile pulls in vue-router 5, which Nuxt 3 doesn't use.
 
 **Steps**
 
 1. Set the Prez UI version ranges in `package.json` to the target version.
 2. Run `pnpm update` to move everything to the newest versions within those ranges. `pnpm install` alone keeps the existing lockfile, and `pnpm update --latest` ignores the ranges, so avoid both for upgrades.
-3. If a flagged package still isn't fixed, add an override to `pnpm-workspace.yaml`, e.g. `overrides: { "<package>": ">=<fixed-version>" }`, and run `pnpm update` again. `pnpm audit --fix` adds these overrides for you.
+3. If a flagged package still isn't fixed, add an override to `pnpm-workspace.yaml`, e.g. `overrides: { "<package>": ">=<fixed-version>" }`, and run `pnpm update` again. `pnpm audit --fix` adds these overrides for you. On Prez UI 4.1.x, its overrides move Nuxt to version 4 and the build fails, so clearing the audit needs the upgrade to 4.2 or later.
 4. Test, then commit `package.json`, `pnpm-workspace.yaml` and `pnpm-lock.yaml`.
 
 ### Things to check when upgrading { #things-to-check-ui }
@@ -107,7 +109,8 @@ Not a full list of changes: only what may need action or will look different aft
 
 **4.2 and 4.3 (From 4.1.x)**
 
-- **Custom themes need porting to Nuxt 4, Tailwind 4 and shadcn-vue 2** (from 4.2.0). Follow Prez UI's [upgrade guide](https://github.com/RDFLib/prez-ui/blob/v4.3.3/docs/upgrade.md), which applies to all 4.1.x versions.
+- **Custom themes need porting to Nuxt 4, Tailwind 4 and shadcn-vue 2** (from 4.2.0). Follow Prez UI's [upgrade guide](https://github.com/RDFLib/prez-ui/blob/main/docs/upgrade.md), which applies to all 4.1.x versions.
+- **Builds need Node 22.22.3 or later (or 24.15 or later), and pnpm 11 or later.** Update the Node and pnpm versions in CI to match, and allow esbuild's install script with `allowBuilds: { esbuild: true }` in `pnpm-workspace.yaml` (`pnpm approve-builds` adds it).
 - **4.3.3 requires Vue Router 5 and no longer uses `@nuxtjs/color-mode` or `@triply/yasgui`.** The upgrade guide doesn't cover this. Remove from the theme:
     - `nuxt.config.ts`: `"@nuxtjs/color-mode"` in `modules`, and the `@triply/yasgui` entry in `vite.optimizeDeps`.
     - `package.json`: the `@nuxtjs/color-mode` and `@triply/yasgui` dependencies, any overrides for them, and any `vue-router` 4 pin or override.

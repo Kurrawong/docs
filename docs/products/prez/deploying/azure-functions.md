@@ -17,7 +17,7 @@ One Function App, deployed from a folder containing:
 The Prez code can come from either:
 
 - **The Prez repository itself.** `azure/publish_or_start.sh` builds the folder from Prez's source and lockfile. Package versions are fixed by the Prez release, as with the container image.
-- **Your own project**, which depends on Prez pinned to a release tag, e.g. `prez = { git = "https://github.com/RDFLib/prez.git", rev = "v4.25.3" }`, with the `azure/` files copied in. Your project's lockfile decides every package version. The examples below use uv, but any tool with a lockfile works.
+- **Your own project**, which depends on Prez pinned to a release tag, e.g. `prez = { git = "https://github.com/RDFLib/prez.git", rev = "v4.26.1" }`, with the `azure/` files copied in. Your project's lockfile decides every package version. The examples below use uv, but any tool with a lockfile works.
 
 ## Data source
 
